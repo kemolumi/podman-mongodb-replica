@@ -46,6 +46,7 @@ case "$1" in
     ;;
   init)
     remove_hosts_entry
+    podman network ls | grep -q "$NETWORK" || podman network create "$NETWORK"
     podman-compose -f "$COMPOSE_FILE" up -d
     sleep 1
     podman exec -it mongo1 mongosh --eval "rs.initiate({
