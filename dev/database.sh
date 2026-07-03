@@ -2,7 +2,6 @@
 set -e
 IDENTIFIER="# podman-mongodb-replica managed hosts"
 HOSTS_ENTRY="127.0.0.1 mongo1 mongo2 mongo3"
-MONGO_NODES=(mongo1 mongo2 mongo3)
 NETWORK="devMongoCluster"
 COMPOSE_FILE="$(dirname "$0")/compose.yaml"
 
